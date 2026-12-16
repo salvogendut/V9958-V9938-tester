@@ -16,9 +16,11 @@ The layout audit located the DIN face on the top board edge. The ten copper flas
 
 The exported netlist passed checks for switch contacts, U3 pins 21 and 26, the two LM393P input dividers, pull-ups, SN74HC14N polarity, and the paths to U4 and the video output. The [shared design notes](DESIGN-NOTES.md#model-selector-and-sync) give the calculated trip thresholds.
 
-The existing Pico firmware was built with Pico SDK 2.2.0 and Arm GNU 14.3.1. Picotool identified the RP2040 image with USB serial. A host model exercised 16 cases across both IDs, unsupported IDs and injected clock, sync, bus/WAIT, memory, interrupt and RGB faults.
+The Pico firmware was built with Pico SDK 2.2.0 and Arm GNU 14.3.1. Picotool identified the RP2040 image with USB serial. A host model exercised 16 cases across both IDs, unsupported IDs and injected clock, sync, bus/WAIT, memory, interrupt and RGB faults.
 
-The firmware image is [v9958_tester.uf2](../firmware/v9958_tester.uf2). SHA-256 `183095236de97ed0596dc7efb1447e5f6b24492c213e010776b26c111c45b933`.
+The December 16 firmware build was also checked in a host simulation of both VDP IDs. PASS and FAIL screens displayed the credit line, alternated yellow on blue and green on black every five seconds, and accepted a retest during the colour cycle.
+
+The firmware image is [v9958_tester.uf2](../firmware/v9958_tester.uf2). SHA-256 `73ff025cecf040299c15d353009baf4dc2a2aa043a5dc50d08b2a73be94c22c7`.
 
 The fabrication archive is [V9958-Tester-rev0.5-gerbers.zip](../fabrication/V9958-Tester-rev0.5-gerbers.zip). SHA-256 `7e02a6ec98cc515bca9bcd2b4b677f34a4e0e8576bb3405300a9387de73b33c9`.
 

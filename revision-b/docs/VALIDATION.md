@@ -14,9 +14,11 @@ Checked on 2026-11-27 with KiCad 10.0.8.
 
 The exported netlist passed checks for switch contacts, U3 pins 21 and 26, the two LM393P input dividers, pull-ups, SN74HC14N polarity, and the paths to U4 and the video output. The [shared design notes](../../docs/DESIGN-NOTES.md#model-selector-and-sync) give the calculated trip thresholds.
 
-The existing Pico firmware was built with Pico SDK 2.2.0 and Arm GNU 14.3.1. Picotool identified the RP2040 image with USB serial. A host model exercised 16 cases across both IDs, unsupported IDs and injected clock, sync, bus/WAIT, memory, interrupt and RGB faults.
+The Pico firmware was built with Pico SDK 2.2.0 and Arm GNU 14.3.1. Picotool identified the RP2040 image with USB serial. A host model exercised 16 cases across both IDs, unsupported IDs and injected clock, sync, bus/WAIT, memory, interrupt and RGB faults.
 
-The firmware image is [v9958_tester_revb.uf2](../firmware/v9958_tester_revb.uf2). SHA-256 `826f2566cb332a4429cbb08eea7491cd00bfa5de1e7930c7a94dc476f72dde3a`.
+The December 16 firmware build was also checked in a host simulation of both VDP IDs. PASS and FAIL screens displayed the credit line, alternated yellow on blue and green on black every five seconds, and accepted a retest during the colour cycle.
+
+The firmware image is [v9958_tester_revb.uf2](../firmware/v9958_tester_revb.uf2). SHA-256 `0ee2bdf31c28cac820a12c5453eca76e83979e113649f1d7a246ceece41b8a5f`.
 
 The fabrication archive is [V9958-Tester-RevB-B1.1-gerbers.zip](../fabrication/V9958-Tester-RevB-B1.1-gerbers.zip). SHA-256 `1de083052d694b57cdcc5556400f773bfdd97399e471798ae3704ff699227bc6`.
 

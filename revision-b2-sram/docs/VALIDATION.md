@@ -14,9 +14,11 @@ Checked on 2026-11-27 with KiCad 10.0.8.
 
 The exported netlist passed checks for switch contacts, U3 pins 21 and 26, the two LM393P input dividers, pull-ups, SN74HC14N polarity, and the paths to U4 and the video output. The [shared design notes](../../docs/DESIGN-NOTES.md#model-selector-and-sync) give the calculated trip thresholds.
 
-The existing Pico firmware was built with Pico SDK 2.2.0 and Arm GNU 14.3.1. Picotool identified the RP2040 image with USB serial. A host model exercised 16 cases across both IDs, unsupported IDs and injected clock, sync, bus/WAIT, memory, interrupt and RGB faults.
+The Pico firmware was built with Pico SDK 2.2.0 and Arm GNU 14.3.1. Picotool identified the RP2040 image with USB serial. A host model exercised 16 cases across both IDs, unsupported IDs and injected clock, sync, bus/WAIT, memory, interrupt and RGB faults.
 
-The firmware image is [v9958_tester_revb2.uf2](../firmware/v9958_tester_revb2.uf2). SHA-256 `6b28ea2da0371b219dc8ad83acdeecabd55cea1fcb067daad56b7ffed16f150e`.
+The December 16 firmware build was also checked in a host simulation of both VDP IDs. PASS and FAIL screens displayed the credit line, alternated yellow on blue and green on black every five seconds, and accepted a retest during the colour cycle.
+
+The firmware image is [v9958_tester_revb2.uf2](../firmware/v9958_tester_revb2.uf2). SHA-256 `b6fe56a147610a74008ba2a7a7947b6efec4269a73d17453ea72d99a361e4828`.
 
 U5 pin 31 (CE2) connects to VCCVDP and pin 22 (/CE) to GND. SRAM bus timing still requires scope measurements at TP8–TP12 with a known-good sample of each model.
 

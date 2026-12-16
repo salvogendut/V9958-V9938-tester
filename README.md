@@ -66,7 +66,7 @@ assembly drawing and Gerber archive.
 
 A green LED means all behavioral checks passed. A red LED means at least one check failed; USB serial gives the stage and measurements. A pass is **not forensic proof** that the package was manufactured by Yamaha. A sufficiently compatible clone could pass.
 
-The firmware also leaves a 40-column PAL result screen visible on the DIN RGB output. It shows `PASS` or `FAIL`, the numeric stage code, and the failed subsystem. The screen and USB result identify the detected model. Compare it with the package marking.
+The firmware also leaves a 40-column PAL result screen visible on the DIN RGB output. It shows `PASS` or `FAIL`, the numeric stage code, and the failed subsystem. The screen starts with yellow text on blue and alternates with green text on black every five seconds. The screen and USB result identify the detected model. Compare it with the package marking.
 
 ## Construction
 

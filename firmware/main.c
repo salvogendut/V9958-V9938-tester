@@ -275,13 +275,43 @@ static const uint8_t font_letters[26][7] = {
     {17,17,10,4,4,4,4}, {31,1,2,4,8,16,31},
 };
 
+static const uint8_t font_lowercase[26][7] = {
+    {0,0,14,1,15,17,15}, {16,16,30,17,17,17,30},
+    {0,0,14,17,16,17,14}, {1,1,15,17,17,17,15},
+    {0,0,14,17,31,16,14}, {6,9,8,28,8,8,8},
+    {0,0,15,17,15,1,14}, {16,16,30,17,17,17,17},
+    {4,0,12,4,4,4,14}, {2,0,6,2,2,18,12},
+    {16,16,17,18,28,18,17}, {12,4,4,4,4,4,14},
+    {0,0,26,21,21,17,17}, {0,0,30,17,17,17,17},
+    {0,0,14,17,17,17,14}, {0,0,30,17,30,16,16},
+    {0,0,15,17,15,1,1}, {0,0,22,25,16,16,16},
+    {0,0,15,16,14,1,30}, {8,8,28,8,8,9,6},
+    {0,0,17,17,17,19,13}, {0,0,17,17,17,10,4},
+    {0,0,17,17,21,21,10}, {0,0,17,10,4,10,17},
+    {0,0,17,17,15,1,14}, {0,0,31,2,4,8,31},
+};
+
 static uint8_t glyph_row(char c, unsigned row) {
+    static const uint8_t slash[7] = {1,2,2,4,8,8,16};
+    static const uint8_t left_paren[7] = {2,4,8,8,8,4,2};
+    static const uint8_t right_paren[7] = {8,4,2,2,2,4,8};
     uint8_t bits = 0;
     if (c >= '0' && c <= '9') bits = font_digits[c - '0'][row];
     else if (c >= 'A' && c <= 'Z') bits = font_letters[c - 'A'][row];
+    else if (c >= 'a' && c <= 'z') bits = font_lowercase[c - 'a'][row];
+    else if (c == '/') bits = slash[row];
+    else if (c == '(') bits = left_paren[row];
+    else if (c == ')') bits = right_paren[row];
     else if (c == '-') bits = row == 3 ? 31 : 0;
     return (uint8_t)(bits << 3);
 }
+
+enum {
+    RESULT_BLACK = 1, RESULT_GREEN = 2, RESULT_BLUE = 4, RESULT_YELLOW = 11,
+    YELLOW_ON_BLUE = (RESULT_YELLOW << 4) | RESULT_BLUE,
+    GREEN_ON_BLACK = (RESULT_GREEN << 4) | RESULT_BLACK,
+    RESULT_COLOR_INTERVAL_MS = 5000,
+};
 
 static bool text_write(unsigned row, unsigned column, const char *text) {
     if (!vram_address(row * 40u + column, true)) return false;
@@ -292,12 +322,15 @@ static bool text_write(unsigned row, unsigned column, const char *text) {
 }
 
 static bool show_result_screen(enum test_error result) {
-    /* V9958 40-column text mode, PAL timing, pattern table at 0x0800. */
+    /* V9938/V9958 40-column text mode, PAL timing, pattern table at 0x0800. */
     if (!vdp_reg(1, 0x10) || !vdp_reg(0, 0x00) || !vdp_reg(2, 0x00) ||
-        !vdp_reg(4, 0x01) || !vdp_reg(7, result == ERR_NONE ? 0xf2 : 0xf8) ||
+        !vdp_reg(4, 0x01) || !vdp_reg(7, YELLOW_ON_BLUE) ||
         !vdp_reg(9, 0x02)) return false;
+    /* The RGB test reprograms the palette and can also exit partway through. */
+    if (!palette(RESULT_BLUE, 0, 0, 5) || !palette(RESULT_YELLOW, 7, 7, 0) ||
+        !palette(RESULT_BLACK, 0, 0, 0) || !palette(RESULT_GREEN, 0, 7, 0)) return false;
 
-    for (unsigned c = 32; c <= 90; ++c) {
+    for (unsigned c = ' '; c <= 'z'; ++c) {
         if (!vram_address(0x0800u + c * 8u, true)) return false;
         for (unsigned row = 0; row < 7; ++row)
             if (!vdp_write_port(0, glyph_row((char)c, row))) return false;
@@ -313,12 +346,14 @@ static bool show_result_screen(enum test_error result) {
         "VBLANK INTERRUPT", "RGB ANALOG OUTPUT",
     };
     char code[16];
+    static const char credit[] = "V9938/V9958 tester (C) salvogendut 2026";
     snprintf(code, sizeof(code), "RESULT CODE %u", (unsigned)result);
     if (!text_write(5, 14, model_name()) ||
         !text_write(9, result == ERR_NONE ? 18 : 17,
                     result == ERR_NONE ? "PASS" : "FAIL") ||
         !text_write(12, 12, stage[(unsigned)result]) ||
-        !text_write(15, 13, code)) return false;
+        !text_write(15, 13, code) ||
+        !text_write(20, (40 - (sizeof(credit) - 1)) / 2, credit)) return false;
     return vdp_reg(1, 0x50);
 }
 
@@ -403,7 +438,7 @@ static void init_pins(void) {
     adc_gpio_init(PIN_ADC_B);
 }
 
-static void test_and_report(void) {
+static bool test_and_report(void) {
     enum test_error result = run_test();
     gpio_put(PIN_LED_GREEN, result == ERR_NONE);
     gpio_put(PIN_LED_RED, result != ERR_NONE);
@@ -411,7 +446,26 @@ static void test_and_report(void) {
         printf("RESULT: %s PASS (code 0)\n", model_name());
     else
         printf("RESULT: %s FAIL (code %u, %s)\n", model_name(), (unsigned)result, error_name(result));
-    if (!show_result_screen(result)) puts("RGB result screen could not be displayed");
+    if (show_result_screen(result)) return true;
+    puts("RGB result screen could not be displayed");
+    return false;
+}
+
+static bool retest_requested(void) {
+#if V9958_REV_B
+    int ch = getchar_timeout_us(0);
+    return ch == 'r' || ch == 'R';
+#else
+    /* Sampled every 20 ms. Run once on release after a debounced press. */
+    static unsigned pressed_samples;
+    if (!gpio_get(PIN_TEST_N)) {
+        if (pressed_samples < 2) ++pressed_samples;
+        return false;
+    }
+    bool released = pressed_samples == 2;
+    pressed_samples = 0;
+    return released;
+#endif
 }
 
 int main(void) {
@@ -421,20 +475,17 @@ int main(void) {
     puts("\nV9938/V9958 Pico functional tester");
     puts("Behavioral test only; power off before changing DUT/VRAM.");
 
-    test_and_report();
     while (true) {
-#if V9958_REV_B
-        int ch = getchar_timeout_us(0);
-        if (ch == 'r' || ch == 'R') test_and_report();
-#else
-        if (!gpio_get(PIN_TEST_N)) {
-            sleep_ms(30);
-            if (!gpio_get(PIN_TEST_N)) {
-                while (!gpio_get(PIN_TEST_N)) sleep_ms(10);
-                test_and_report();
+        bool screen_visible = test_and_report();
+        uint8_t colors = YELLOW_ON_BLUE;
+        absolute_time_t next_change = make_timeout_time_ms(RESULT_COLOR_INTERVAL_MS);
+        while (!retest_requested()) {
+            if (screen_visible && time_reached(next_change)) {
+                colors = colors == YELLOW_ON_BLUE ? GREEN_ON_BLACK : YELLOW_ON_BLUE;
+                screen_visible = vdp_reg(7, colors);
+                next_change = make_timeout_time_ms(RESULT_COLOR_INTERVAL_MS);
             }
+            sleep_ms(20);
         }
-#endif
-        sleep_ms(20);
     }
 }
