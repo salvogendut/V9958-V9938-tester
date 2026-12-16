@@ -10,5 +10,7 @@ S#1 bits 5–1 select the model. ID 0 uses fixed bus timing for V9938. ID 2 enab
 
 The supplied [RP2040 UF2](v9958_tester.uf2) was built with Pico SDK 2.2.0 and Arm GNU 14.3.1. Set SW2 with USB disconnected before testing either chip.
 
+A builder confirmed that the updated result screen works on a physical V9938. It displays the tester credit and alternates yellow text on blue with green text on black every five seconds. [Tested firmware revision](https://github.com/salvogendut/V9958-tester/commit/222d190a5c4a64a55ee82480926b76dbf17b1475)
+
 Build with a normal Pico SDK toolchain as shown in the project README. Do not power the tester from both the Pico USB connector and another 5 V source.
 
