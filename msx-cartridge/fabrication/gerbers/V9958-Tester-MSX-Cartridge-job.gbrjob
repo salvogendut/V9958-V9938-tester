@@ -5,17 +5,17 @@
       "Application": "Pcbnew",
       "Version": "10.0.8-1.fc45app1"
     },
-    "CreationDate": "2026-12-22T19:44:00+01:00"
+    "CreationDate": "2026-12-22T20:07:56+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "V9958-Tester-MSX-Cartridge",
       "GUID": "56393935-382d-4546-9573-7465722d4d53",
-      "Revision": "C0.1 PROTOTYPE"
+      "Revision": "C0.2 PROTOTYPE"
     },
     "Size": {
-      "X": 100.05,
-      "Y": 88.05
+      "X": 99.1,
+      "Y": 89.58
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,

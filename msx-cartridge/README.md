@@ -2,11 +2,13 @@
 
 A Raspberry Pi Pico cartridge that tests the V9938 or V9958 **already fitted in an MSX2, MSX2+ or turbo R**. The Z80 runs the tests from an 8 KB ROM that the Pico serves. The Pico listens to progress, watches the slot clock and `/INT`, and reports on two LEDs and USB serial, even when the machine has no usable picture.
 
-**Status: unbuilt prototype, revision C0.1.** The ROM has been run in openMSX and the Pico binary in an RP2040 emulator. Neither the board nor the bus timing has been tried on a real MSX. [What was checked](docs/VALIDATION.md)
+**Status: unbuilt prototype, revision C0.2.** The ROM has been run in openMSX and the Pico binary in an RP2040 emulator. Neither the board nor the bus timing has been tried on a real MSX. [What was checked](docs/VALIDATION.md)
 
 | Assembled | Component side | Solder side |
 |---|---|---|
-| [![Assembled cartridge at an angle](docs/V9958-Tester-MSX-Cartridge-3D.png)](docs/V9958-Tester-MSX-Cartridge-3D.png) | [![Bare component side](docs/V9958-Tester-MSX-Cartridge-C0.1-bare-top.png)](docs/V9958-Tester-MSX-Cartridge-C0.1-bare-top.png) | [![Bare solder side](docs/V9958-Tester-MSX-Cartridge-C0.1-bare-bottom.png)](docs/V9958-Tester-MSX-Cartridge-C0.1-bare-bottom.png) |
+| [![Assembled cartridge at an angle](docs/V9958-Tester-MSX-Cartridge-3D.png)](docs/V9958-Tester-MSX-Cartridge-3D.png) | [![Bare component side](docs/V9958-Tester-MSX-Cartridge-C0.2-bare-top.png)](docs/V9958-Tester-MSX-Cartridge-C0.2-bare-top.png) | [![Bare solder side](docs/V9958-Tester-MSX-Cartridge-C0.2-bare-bottom.png)](docs/V9958-Tester-MSX-Cartridge-C0.2-bare-bottom.png) |
+
+The outline follows existing MSX cartridges. The Pico sits in a tab that stays above a standard shell, with its USB connector facing left. Print the [1:1 fit template](docs/V9958-Tester-MSX-Cartridge-C0.2-fit-template-1to1.pdf) at 100% and compare it with a real cartridge before ordering. Do not build C0.1: its body was too wide on the right for some slots.
 
 ## What it tests
 

@@ -7,7 +7,7 @@ Do the first run in a machine with a known-good VDP. Switch the MSX off before i
 3. With the cartridge out of the MSX, hold BOOTSEL, connect USB and copy `firmware/v9958_tester_msx.uf2`. Both LEDs should blink together.
 4. Still on USB only, check for about 3.3 V at U1-U3 pin 20 and U4 pin 16. U3 pin 19 must be **high** (about 3.3 V). If it is low, the cartridge could drive an unpowered MSX.
 5. Check that contact 45 stays close to 0 V. A higher voltage means D1 is reversed or leaking.
-6. Disconnect USB, check that the board fits the slot, and note which way the machine's contact 1 faces.
+6. Disconnect USB, check that the board and the tab clear the slot and its surroundings, and note which way the machine's contact 1 faces.
 7. Insert the cartridge, connect USB serial if wanted, and switch the MSX on. The tests take about 13 seconds after the BIOS starts the ROM.
 8. Expect a steady green LED, a green result screen and six PASS lines.
 

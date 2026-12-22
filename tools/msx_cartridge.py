@@ -25,10 +25,33 @@ AHC138 = {
 }
 SCHOTTKY = {1:"K", 2:"A"}
 
-W, BODY, H = 100.0, 70.0, 88.0      # overall width, body height, overall height
-TONGUE = 65.0                       # width of the part that enters the slot
-CX = W / 2
-FINGER_Y = 83.6                     # centre line of the contacts
+HOLE = "MSX_Locating_Hole_4.9mm"
+
+# Mechanical positions are (mm right of the contact centre, mm above the board's
+# bottom edge), seen from the component side. The lower outline and the holes for
+# the shell posts follow the WonderTANG and MSXhdmi_tn20k cartridges. The tab for
+# the Pico is WonderTANG's FPGA tab and stays above a standard shell. The right
+# edge is the narrowest full-width design found (MSX-CONNECTOR, MSXgoauldSD).
+LEFT, RIGHT, TOP = -55.24, 43.81, 89.53
+LOWER_LEFT, STEP = -45.09, 22.86
+TONGUE, SHOULDER = 32.51, 10.16
+TAB, SHELL_TOP = -4.45, 65.41
+CONTACT_LOW, CONTACT_HIGH = 0.45, 8.89
+HOLES = {"H1":(-28.1, 21.05), "H2":(28.1, 15.95)}
+OUTLINE = [(LEFT, TOP), (TAB, TOP), (TAB, SHELL_TOP), (RIGHT, SHELL_TOP),
+           (RIGHT, SHOULDER), (TONGUE, SHOULDER), (TONGUE, 0.6), (TONGUE-0.6, 0),
+           (0.6-TONGUE, 0), (-TONGUE, 0.6), (-TONGUE, SHOULDER),
+           (LOWER_LEFT, SHOULDER), (LOWER_LEFT, STEP), (LEFT, STEP)]
+
+
+def at(x, up):
+    """Mechanical position to board coordinates."""
+    return round(x - LEFT, 3), round(TOP - up, 3)
+
+
+W, H = RIGHT - LEFT, TOP
+CX = -LEFT
+FINGER_Y = at(0, (CONTACT_LOW + CONTACT_HIGH)/2)[1]
 
 
 def components(comp):
@@ -85,23 +108,27 @@ def components(comp):
         c.append(comp(ref, "C", "100n", disc, {1:"+3V3", 2:"GND"}))
     c.append(comp("C5", "CP", "10uF", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
                   {1:"VSYS", 2:"GND"}))
+    for ref in HOLES:
+        c.append(comp(ref, "MountingHole", "SHELL POST", f"V9958-Tester:{HOLE}", {}))
     return c
 
 
 def project(comp, pico, lvc245):
-    left, right = CX - TONGUE/2, CX + TONGUE/2
     return {
         "date":"2026-12-22", "name":"V9958-Tester-MSX-Cartridge",
         "directory":REPO/"msx-cartridge",
-        "title":"MSX V9938/V9958 Cartridge Tester", "rev":"C0.1 PROTOTYPE",
+        "title":"MSX V9938/V9958 Cartridge Tester", "rev":"C0.2 PROTOTYPE",
         "company":"(c) salvogendut 2026", "components":components(comp),
         "symbols":{"RaspberryPi_Pico":pico, "SN74LVC245A":lvc245,
                    "SN74AHC138":AHC138, "MSX_Slot":SLOT, "D_Schottky":SCHOTTKY},
         "size":(W, H),
-        "outline":[(0,0), (W,0), (W,BODY), (right,BODY), (right,H), (left,H),
-                   (left,BODY), (0,BODY)],
-        "pour_bottom":78.5,         # no ground pour between the contacts
-        "silk_blocked":[(0,BODY-0.5,W,H)],
+        "outline":[at(*point) for point in OUTLINE],
+        "pour_bottom":at(0, CONTACT_HIGH + 0.7)[1],         # no ground pour between the contacts
+        "route_inset":0.15,
+        "silk_blocked":[(12, 69.4, 14.2, 71.6),        # D1 cathode mark
+                        (at(TAB, 0)[0]-0.5, 0, W, at(0, SHELL_TOP)[1]+0.5),
+                        (0, at(0, STEP)[1]-0.5, at(LOWER_LEFT, 0)[0]+0.5, H),
+                        (0, at(0, SHOULDER)[1]-0.5, W, H)],
         "notes":["All parts except the edge contacts are through-hole.",
                  "Switch the MSX off before inserting or removing the cartridge.",
                  "Prototype/unvalidated: verify mechanical fit and bus timing before relying on results."],
@@ -111,27 +138,30 @@ def project(comp, pico, lvc245):
             "J1":(63.5,90.17), "U1":(147.32,63.5), "U2":(147.32,114.3), "A1":(226.06,90.17),
             "U3":(309.88,63.5), "U4":(309.88,114.3),
             **{ref:(40.64 + 50.8*(i % 7), 170.18 + 30.48*(i // 7)) for i, ref in enumerate(
-                ["D1","R3","C5","C1","C2","C3","C4","R1","D2","R2","D3"])},
+                ["D1","R3","C5","C1","C2","C3","C4","R1","D2","R2","D3","H1","H2"])},
         },
         "positions":{
-            # The USB connector overhangs the edge by 1 mm to clear the plug housing.
-            "A1":(41.11,1.7,0), "J1":(CX,FINGER_Y,0),
-            "U1":(22,8,0), "U2":(22,39,0), "U3":(68,30,0), "U4":(86,36,0),
-            "C1":(13,8,270), "C2":(13,39,270), "C3":(64,21,0), "C4":(86,30,0),
-            "D1":(6,55,270), "R3":(12,63,90), "C5":(72,8,0),
-            "D2":(82,7,0), "D3":(92,7,0), "R1":(80,14,0), "R2":(80,20,0),
+            # Same pin span as WonderTANG's module. USB faces left, past the edge.
+            "A1":(1.25,19.98,90), "J1":(CX,FINGER_Y,0),
+            "U1":(10,39.9,0), "U2":(27,39.9,0), "U3":(44,39.9,0), "U4":(61,42.4,0),
+            "C1":(11.3,34,0), "C2":(28.3,34,0), "C3":(45.3,34,0), "C4":(62.3,36.5,0),
+            "C5":(3.5,30,0), "D1":(13,72.5,0), "R3":(13,77,0),
+            "D2":(78,30,0), "D3":(89,30,0), "R1":(78,40,0), "R2":(78,47,0),
+            **{ref:(*at(*spot), 0) for ref, spot in HOLES.items()},
         },
         "silk":[
-            ("V9938/V9958 MSX CARTRIDGE TESTER",CX,66.5,1.3,0),
-            ("REV C0.1 PROTOTYPE  (c) salvogendut 2026",CX,69,0.8,0),
-            ("MSX OFF BEFORE INSERTING",CX,73.5,1.0,0),
+            ("V9938/V9958 MSX CARTRIDGE TESTER",56,68.5,1.2,0),
+            ("REV C0.2 PROTOTYPE",56,71.5,0.9,0), ("(c) salvogendut 2026",56,74,0.9,0),
+            ("MSX OFF BEFORE INSERTING",56,77,1.0,0),
         ],
-        "ref_positions":{}, "hide_refs":["J1"], "models":{"D2":("LED_D5.0mm.step", "LED_D5.0mm_Green.step")}, "full_zone_pads":[("A1","18"), ("A1","28"), ("U2","19"), ("U3","10")],
+        "ref_positions":{}, "hide_refs":["J1","H1","H2"], "models":{"D2":("LED_D5.0mm.step", "LED_D5.0mm_Green.step")}, "full_zone_pads":[("A1","18"), ("A1","23"), ("C1","2")],
         "power_nets":["/+3V3","/VSYS","/SLOT_5V","/GND"],
     }
 
 
-def write_footprint():
+def write_footprints():
+    length = round(CONTACT_HIGH - CONTACT_LOW, 2)
+    edge = length/2 + 0.25
     lines = [f'(footprint "{FOOTPRINT}"', '  (version 20240108)',
              '  (generator "v9958-tester-generator")', '  (layer "F.Cu")',
              '  (descr "MSX cartridge edge, 50 contacts, 1.6 mm PCB, odd contacts on the back")',
@@ -141,15 +171,29 @@ def write_footprint():
     for pin in range(1, 51):
         x = 30.48 - 2.54*((pin-1)//2)
         side = "B" if pin % 2 else "F"
-        lines.append(f'  (pad "{pin}" connect rect (at {x:.2f} 0) (size 1.5 7.6) '
+        lines.append(f'  (pad "{pin}" connect rect (at {x:.2f} 0) (size 1.5 {length}) '
                      f'(layers "{side}.Cu" "{side}.Mask"))')
     for side in "FB":
-        lines.append(f'  (fp_rect (start -32 -4.05) (end 32 4.05) (stroke (width 0.05) '
+        lines.append(f'  (fp_rect (start -32 {-edge:.2f}) (end 32 {edge:.2f}) (stroke (width 0.05) '
                      f'(type solid)) (fill none) (layer "{side}.CrtYd"))')
     lines.append(')')
     path = REPO/"V9958-Tester.pretty"/f"{FOOTPRINT}.kicad_mod"
     path.write_text("\n".join(lines) + "\n")
+    text = "(effects (font (size 1 1) (thickness 0.15)))"
+    (path.parent/f"{HOLE}.kicad_mod").write_text(f'''(footprint "{HOLE}"
+  (version 20240108)
+  (generator "v9958-tester-generator")
+  (layer "F.Cu")
+  (descr "Hole for an MSX cartridge shell post")
+  (attr exclude_from_pos_files exclude_from_bom)
+  (property "Reference" "H" (at 0 -5 0) (layer "F.SilkS") {text})
+  (property "Value" "SHELL POST" (at 0 5 0) (layer "F.Fab") {text})
+  (pad "" np_thru_hole circle (at 0 0) (size 4.9 4.9) (drill 4.9) (layers "*.Cu" "*.Mask"))
+  (fp_circle (center 0 0) (end 3.5 0) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
+  (fp_circle (center 0 0) (end 3.5 0) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd"))
+)
+''')
 
 
 if __name__ == "__main__":
-    write_footprint()
+    write_footprints()

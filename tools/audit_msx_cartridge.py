@@ -14,6 +14,11 @@ pads = {(fp.GetReference(), pad.GetNumber()): pad
         for fp in board.GetFootprints() for pad in fp.Pads()}
 
 
+# Mechanical reference: other cartridges' dimensions from the contact centre.
+CENTRE = 55.24
+BOTTOM = 89.53
+
+
 def net(ref, pin):
     return pads[ref, str(pin)].GetNetname()
 
@@ -64,7 +69,20 @@ for number in range(1, 51):
     pad = pads["J1", str(number)]
     assert pad.IsOnLayer(p.B_Cu if number % 2 else p.F_Cu)
     assert not pad.IsOnLayer(p.F_Cu if number % 2 else p.B_Cu)
-    assert abs(p.ToMM(pad.GetPosition().x) - (50 + 30.48 - 2.54*((number - 1)//2))) < 0.001
+    assert abs(p.ToMM(pad.GetPosition().x) - (CENTRE + 30.48 - 2.54*((number - 1)//2))) < 0.001
 for number in (48, 50):
     assert net("J1", number).startswith("unconnected"), "12 V rail in use"
+outline = p.SHAPE_POLY_SET()
+assert board.GetBoardPolygonOutlines(outline, False)
+for x, up, inside in ((-55.0, 23.1, True), (-55.0, 22.6, False), (-44.9, 10.4, True),
+                      (-45.4, 10.4, False), (43.6, 10.4, True), (44.1, 40, False),
+                      (32.3, 5, True), (32.8, 5, False), (-32.3, 5, True), (-32.8, 5, False),
+                      (43.6, 65.2, True), (0, 65.6, False), (-4.6, 89.3, True)):
+    assert outline.Contains(p.VECTOR2I_MM(CENTRE + x, BOTTOM - up)) == inside, (x, up)
+for ref, x, up in (("H1", -28.1, 21.05), ("H2", 28.1, 15.95)):
+    hole, = (pad for pad in board.FindFootprintByReference(ref).Pads())
+    spot = hole.GetPosition()
+    assert abs(p.ToMM(spot.x) - CENTRE - x) < 0.01 and abs(BOTTOM - p.ToMM(spot.y) - up) < 0.01
+    assert p.ToMM(hole.GetDrillSize().x) == 4.9
+print("Outline and shell-post holes match the reference cartridges")
 print("26 Pico GPIOs, 50 slot contacts, decoder, buffers and power paths passed")

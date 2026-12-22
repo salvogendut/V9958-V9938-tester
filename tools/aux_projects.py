@@ -609,6 +609,16 @@ def generate_board(spec):
     apply_value_silkscreen(board, spec.get("silk_blocked",()))
     check_polarity(board, directory/"docs"/f"{name}.xml")
     boardfile=directory/f"{name}.kicad_pcb"; save_board(boardfile, board)
+    if "route_inset" in spec:
+        # The board is saved; shrink only the outline that the router sees, since
+        # it knows the track clearance but not the larger copper-to-edge rule.
+        area=p.SHAPE_POLY_SET(); board.GetBoardPolygonOutlines(area, False)
+        area.Deflate(M(spec["route_inset"]), p.CORNER_STRATEGY_ALLOW_ACUTE_CORNERS, M(0.01))
+        for item in list(board.GetDrawings()):
+            if item.GetLayer()==p.Edge_Cuts: board.Delete(item)
+        ring=area.Outline(0); corners=[ring.CPoint(i) for i in range(ring.PointCount())]
+        for a,b in zip(corners,corners[1:]+corners[:1]):
+            edge=p.PCB_SHAPE(board); edge.SetShape(p.SHAPE_T_SEGMENT); edge.SetStart(p.VECTOR2I(a)); edge.SetEnd(p.VECTOR2I(b)); edge.SetLayer(p.Edge_Cuts); edge.SetWidth(M(0.05)); board.Add(edge)
     if not p.ExportSpecctraDSN(board,str(directory/"docs"/"unrouted.dsn")): raise RuntimeError("DSN export failed")
     print(f"Placed {len(components)} footprints for {name}")
 

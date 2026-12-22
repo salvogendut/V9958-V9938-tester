@@ -42,11 +42,25 @@ A 3.58 MHz Z80 leaves roughly 290 ns from `/RD` to data sampling in an opcode fe
 
 ## PCB
 
-- 100 x 88 mm, two layers, 1.6 mm. The part that enters the slot is 65 mm wide and 18 mm deep.
+- 99.1 x 89.5 mm overall, two layers, 1.6 mm. Below the Pico tab it is 65.4 mm high, like a standard cartridge board.
 - Contact 1 is on the solder side at the right-hand end, seen from the component side. Side and order match the published PCB files of two other MSX cartridges.
 - Contacts 44 and 46 are joined, as MSX cartridges do to signal insertion.
-- The Pico's USB connector overhangs the top edge by 1 mm so that a plug housing clears the PCB.
-- The board is meant to be used bare. It has not been fitted to any cartridge shell.
+- The Pico lies in a tab at the top left, the place WonderTANG uses for its FPGA module. Its USB connector overhangs the left edge by about 1.4 mm so that a plug housing clears the PCB.
+
+### Outline sources
+
+Millimetres from the contact centre, component side, and above the bottom edge:
+
+| Feature | C0.2 | Source |
+|---|---|---|
+| Tongue half width / shoulder height | 32.51 / 10.16 | MSXhdmi_tn20k; WonderTANG's tongue is 33.02 |
+| Left edge, below / above the 22.86 step | -45.09 / -55.24 | WonderTANG, MSXhdmi_tn20k |
+| Right edge | +43.81 | `MSX-CONNECTOR` in MSXgoauldSD_tn20k, the narrowest found; WonderTANG and MSXhdmi_tn20k use +46.35 |
+| Shell-post holes, 4.9 mm | (-28.1, 21.05), (28.1, 15.95) | WonderTANG, MSXhdmi_tn20k |
+| Pico tab | -55.24 to -4.45, 65.41 to 89.53 | WonderTANG |
+| Contacts | 0.45 to 8.89 high | 8.89 as in both; 0.45 keeps the copper-to-edge rule |
+
+Some shells follow the `MSX-CONNECTOR` layout, whose holes are 4.5 mm further from the bottom edge. This board does not suit those. A closed shell also needs an opening for the tab, as WonderTANG's printed one has.
 
 ## Regeneration
 
