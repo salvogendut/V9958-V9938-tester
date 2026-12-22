@@ -1,0 +1,11 @@
+Quantity,References,Value / part,KiCad footprint
+1,A1,Raspberry Pi Pico,Module:RaspberryPi_Pico_Common_THT
+4,C1 C2 C3 C4,100n,Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm
+1,C5,10uF,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm
+1,D1,1N5817,Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal
+1,D2,GREEN PASS,LED_THT:LED_D5.0mm
+1,D3,RED FAIL,LED_THT:LED_D5.0mm
+2,R1 R2,470,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+1,R3,2.2k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal
+3,U1 U2 U3,SN74LVC245AN,Package_DIP:DIP-20_W7.62mm_LongPads
+1,U4,SN74AHC138N,Package_DIP:DIP-16_W7.62mm_LongPads

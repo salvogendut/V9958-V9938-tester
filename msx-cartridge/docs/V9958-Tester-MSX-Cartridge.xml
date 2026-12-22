@@ -1,0 +1,1167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/var/home/salvogendut/Dev/V9958-tester/msx-cartridge/V9958-Tester-MSX-Cartridge.kicad_sch</source>
+    <date>2026-12-22T19:43:53</date>
+    <tool>Eeschema 10.0.8-1.fc45app1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>MSX V9938/V9958 Cartridge Tester</title>
+        <company>(c) salvogendut 2026</company>
+        <rev>C0.1 PROTOTYPE</rev>
+        <date>2026-12-22</date>
+        <source>V9958-Tester-MSX-Cartridge.kicad_sch</source>
+        <comment number="1" value="UNBUILT PROTOTYPE"/>
+        <comment number="2" value="Switch the MSX off before inserting"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="A1">
+      <value>Raspberry Pi Pico</value>
+      <footprint>Module:RaspberryPi_Pico_Common_THT</footprint>
+      <fields>
+        <field name="Footprint">Module:RaspberryPi_Pico_Common_THT</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="RaspberryPi_Pico" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dc7bf1c7-fc45-5f45-b3c2-a8eebc2587db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C1">
+      <value>100n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="C" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>df1e737f-2bd4-5e34-bdff-8c9dd4dad1e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="C" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0e95b087-43d2-5959-b3cd-ec39dc96ef4a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="C" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5aefd814-b787-5fd9-94a5-9e202e108e22</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100n</value>
+      <footprint>Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="C" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d2b51fed-cf53-5317-ab95-9ca08b75db93</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>10uF</value>
+      <footprint>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="CP" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>01ebc185-73f2-53bc-b9a5-c8d582b3f794</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>1N5817</value>
+      <footprint>Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="D_Schottky" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b3f6bca6-34a1-52f3-b110-8dd0d3124231</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>GREEN PASS</value>
+      <footprint>LED_THT:LED_D5.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D5.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="LED" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bbae365e-0aea-5ce5-9cd8-d705240edf57</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>RED FAIL</value>
+      <footprint>LED_THT:LED_D5.0mm</footprint>
+      <fields>
+        <field name="Footprint">LED_THT:LED_D5.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="LED" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c43167c8-3f0b-528d-8979-dff0010a348f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>MSX SLOT</value>
+      <footprint>V9958-Tester:MSX_Slot_Edge_2x25_P2.54mm</footprint>
+      <fields>
+        <field name="Footprint">V9958-Tester:MSX_Slot_Edge_2x25_P2.54mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="MSX_Slot" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6a2b1df-8eef-52e7-8f6b-a6646988c8ab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="49"/>
+            <pin num="50"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>470</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="R" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fee02dc4-0742-5d82-b51e-96d4dd225d94</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>470</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="R" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9bb356c-d4b3-5387-a5cd-abd4e577ae8f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>2.2k</value>
+      <footprint>Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</footprint>
+      <fields>
+        <field name="Footprint">Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="R" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>16bbeb70-d6a7-58cd-9d01-7e0fee86ba0c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>SN74LVC245AN</value>
+      <footprint>Package_DIP:DIP-20_W7.62mm_LongPads</footprint>
+      <fields>
+        <field name="Footprint">Package_DIP:DIP-20_W7.62mm_LongPads</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="SN74LVC245A" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a36c9b68-5c5a-5571-935e-95c93b47f1ef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>SN74LVC245AN</value>
+      <footprint>Package_DIP:DIP-20_W7.62mm_LongPads</footprint>
+      <fields>
+        <field name="Footprint">Package_DIP:DIP-20_W7.62mm_LongPads</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="SN74LVC245A" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>12ded328-5181-5d8d-96f0-e2fbf2a4f784</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>SN74LVC245AN</value>
+      <footprint>Package_DIP:DIP-20_W7.62mm_LongPads</footprint>
+      <fields>
+        <field name="Footprint">Package_DIP:DIP-20_W7.62mm_LongPads</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="SN74LVC245A" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>42423deb-8c83-579c-9308-f491c47be275</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>SN74AHC138N</value>
+      <footprint>Package_DIP:DIP-16_W7.62mm_LongPads</footprint>
+      <fields>
+        <field name="Footprint">Package_DIP:DIP-16_W7.62mm_LongPads</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="V9958-Tester-MSX-Cartridge" part="SN74AHC138" description=""/>
+      <property name="Sheetname" value="V9958-Tester-MSX-Cartridge"/>
+      <property name="Sheetfile" value="V9958-Tester-MSX-Cartridge.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c10b9a63-fa5d-50c1-8872-b923b1db8aa8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="CP">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="D_Schottky">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">D_Schottky</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="LED">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="MSX_Slot">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">MSX_Slot</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="~CS1" type="passive"/>
+        <pin num="2" name="~CS2" type="passive"/>
+        <pin num="3" name="~CS12" type="passive"/>
+        <pin num="4" name="~SLTSL" type="passive"/>
+        <pin num="5" name="RSV1" type="passive"/>
+        <pin num="6" name="~RFSH" type="passive"/>
+        <pin num="7" name="~WAIT" type="passive"/>
+        <pin num="8" name="~INT" type="passive"/>
+        <pin num="9" name="~M1" type="passive"/>
+        <pin num="10" name="~BUSDIR" type="passive"/>
+        <pin num="11" name="~IORQ" type="passive"/>
+        <pin num="12" name="~MREQ" type="passive"/>
+        <pin num="13" name="~WR" type="passive"/>
+        <pin num="14" name="~RD" type="passive"/>
+        <pin num="15" name="~RESET" type="passive"/>
+        <pin num="16" name="RSV2" type="passive"/>
+        <pin num="17" name="A9" type="passive"/>
+        <pin num="18" name="A15" type="passive"/>
+        <pin num="19" name="A11" type="passive"/>
+        <pin num="20" name="A10" type="passive"/>
+        <pin num="21" name="A7" type="passive"/>
+        <pin num="22" name="A6" type="passive"/>
+        <pin num="23" name="A12" type="passive"/>
+        <pin num="24" name="A8" type="passive"/>
+        <pin num="25" name="A14" type="passive"/>
+        <pin num="26" name="A13" type="passive"/>
+        <pin num="27" name="A1" type="passive"/>
+        <pin num="28" name="A0" type="passive"/>
+        <pin num="29" name="A3" type="passive"/>
+        <pin num="30" name="A2" type="passive"/>
+        <pin num="31" name="A5" type="passive"/>
+        <pin num="32" name="A4" type="passive"/>
+        <pin num="33" name="D1" type="passive"/>
+        <pin num="34" name="D0" type="passive"/>
+        <pin num="35" name="D3" type="passive"/>
+        <pin num="36" name="D2" type="passive"/>
+        <pin num="37" name="D5" type="passive"/>
+        <pin num="38" name="D4" type="passive"/>
+        <pin num="39" name="D7" type="passive"/>
+        <pin num="40" name="D6" type="passive"/>
+        <pin num="41" name="GND" type="passive"/>
+        <pin num="42" name="CLOCK" type="passive"/>
+        <pin num="43" name="GND" type="passive"/>
+        <pin num="44" name="SW1" type="passive"/>
+        <pin num="45" name="+5V" type="passive"/>
+        <pin num="46" name="SW2" type="passive"/>
+        <pin num="47" name="+5V" type="passive"/>
+        <pin num="48" name="+12V" type="passive"/>
+        <pin num="49" name="SOUNDIN" type="passive"/>
+        <pin num="50" name="-12V" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="RaspberryPi_Pico">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">RaspberryPi_Pico</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GP0" type="passive"/>
+        <pin num="2" name="GP1" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="GP2" type="passive"/>
+        <pin num="5" name="GP3" type="passive"/>
+        <pin num="6" name="GP4" type="passive"/>
+        <pin num="7" name="GP5" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+        <pin num="9" name="GP6" type="passive"/>
+        <pin num="10" name="GP7" type="passive"/>
+        <pin num="11" name="GP8" type="passive"/>
+        <pin num="12" name="GP9" type="passive"/>
+        <pin num="13" name="GND" type="passive"/>
+        <pin num="14" name="GP10" type="passive"/>
+        <pin num="15" name="GP11" type="passive"/>
+        <pin num="16" name="GP12" type="passive"/>
+        <pin num="17" name="GP13" type="passive"/>
+        <pin num="18" name="GND" type="passive"/>
+        <pin num="19" name="GP14" type="passive"/>
+        <pin num="20" name="GP15" type="passive"/>
+        <pin num="21" name="GP16" type="passive"/>
+        <pin num="22" name="GP17" type="passive"/>
+        <pin num="23" name="GND" type="passive"/>
+        <pin num="24" name="GP18" type="passive"/>
+        <pin num="25" name="GP19" type="passive"/>
+        <pin num="26" name="GP20" type="passive"/>
+        <pin num="27" name="GP21" type="passive"/>
+        <pin num="28" name="GND" type="passive"/>
+        <pin num="29" name="GP22" type="passive"/>
+        <pin num="30" name="RUN" type="passive"/>
+        <pin num="31" name="GP26_ADC0" type="passive"/>
+        <pin num="32" name="GP27_ADC1" type="passive"/>
+        <pin num="33" name="AGND" type="passive"/>
+        <pin num="34" name="GP28_ADC2" type="passive"/>
+        <pin num="35" name="ADC_VREF" type="passive"/>
+        <pin num="36" name="3V3_OUT" type="passive"/>
+        <pin num="37" name="3V3_EN" type="passive"/>
+        <pin num="38" name="GND" type="passive"/>
+        <pin num="39" name="VSYS" type="passive"/>
+        <pin num="40" name="VBUS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="SN74AHC138">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74AHC138</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="B" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+        <pin num="4" name="~G2A" type="passive"/>
+        <pin num="5" name="~G2B" type="passive"/>
+        <pin num="6" name="G1" type="passive"/>
+        <pin num="7" name="~Y7" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+        <pin num="9" name="~Y6" type="passive"/>
+        <pin num="10" name="~Y5" type="passive"/>
+        <pin num="11" name="~Y4" type="passive"/>
+        <pin num="12" name="~Y3" type="passive"/>
+        <pin num="13" name="~Y2" type="passive"/>
+        <pin num="14" name="~Y1" type="passive"/>
+        <pin num="15" name="~Y0" type="passive"/>
+        <pin num="16" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="V9958-Tester-MSX-Cartridge" part="SN74LVC245A">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC245A</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="DIR" type="passive"/>
+        <pin num="2" name="A0" type="passive"/>
+        <pin num="3" name="A1" type="passive"/>
+        <pin num="4" name="A2" type="passive"/>
+        <pin num="5" name="A3" type="passive"/>
+        <pin num="6" name="A4" type="passive"/>
+        <pin num="7" name="A5" type="passive"/>
+        <pin num="8" name="A6" type="passive"/>
+        <pin num="9" name="A7" type="passive"/>
+        <pin num="10" name="GND" type="passive"/>
+        <pin num="11" name="B7" type="passive"/>
+        <pin num="12" name="B6" type="passive"/>
+        <pin num="13" name="B5" type="passive"/>
+        <pin num="14" name="B4" type="passive"/>
+        <pin num="15" name="B3" type="passive"/>
+        <pin num="16" name="B2" type="passive"/>
+        <pin num="17" name="B1" type="passive"/>
+        <pin num="18" name="B0" type="passive"/>
+        <pin num="19" name="~OE" type="passive"/>
+        <pin num="20" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="V9958-Tester-MSX-Cartridge">
+      <uri>${KIPRJMOD}/V9958-Tester-MSX-Cartridge.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+3V3" class="Default">
+      <node ref="A1" pin="36" pinfunction="3V3_OUT_36" pintype="passive"/>
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="DIR_1" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="VCC_20" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="DIR_1" pintype="passive"/>
+      <node ref="U2" pin="20" pinfunction="VCC_20" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="DIR_1" pintype="passive"/>
+      <node ref="U3" pin="20" pinfunction="VCC_20" pintype="passive"/>
+      <node ref="U4" pin="16" pinfunction="VCC_16" pintype="passive"/>
+    </net>
+    <net code="2" name="/A0" class="Default">
+      <node ref="J1" pin="28" pinfunction="A0_28" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="A0_2" pintype="passive"/>
+    </net>
+    <net code="3" name="/A1" class="Default">
+      <node ref="J1" pin="27" pinfunction="A1_27" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="A1_3" pintype="passive"/>
+    </net>
+    <net code="4" name="/A2" class="Default">
+      <node ref="J1" pin="30" pinfunction="A2_30" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="A2_4" pintype="passive"/>
+    </net>
+    <net code="5" name="/A3" class="Default">
+      <node ref="J1" pin="29" pinfunction="A3_29" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="A3_5" pintype="passive"/>
+    </net>
+    <net code="6" name="/A4" class="Default">
+      <node ref="J1" pin="32" pinfunction="A4_32" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="A4_6" pintype="passive"/>
+    </net>
+    <net code="7" name="/A5" class="Default">
+      <node ref="J1" pin="31" pinfunction="A5_31" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="A5_7" pintype="passive"/>
+    </net>
+    <net code="8" name="/A6" class="Default">
+      <node ref="J1" pin="22" pinfunction="A6_22" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="A6_8" pintype="passive"/>
+    </net>
+    <net code="9" name="/A7" class="Default">
+      <node ref="J1" pin="21" pinfunction="A7_21" pintype="passive"/>
+      <node ref="U1" pin="9" pinfunction="A7_9" pintype="passive"/>
+    </net>
+    <net code="10" name="/A8" class="Default">
+      <node ref="J1" pin="24" pinfunction="A8_24" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="A0_2" pintype="passive"/>
+    </net>
+    <net code="11" name="/A9" class="Default">
+      <node ref="J1" pin="17" pinfunction="A9_17" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="A1_3" pintype="passive"/>
+    </net>
+    <net code="12" name="/A10" class="Default">
+      <node ref="J1" pin="20" pinfunction="A10_20" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="A2_4" pintype="passive"/>
+    </net>
+    <net code="13" name="/A11" class="Default">
+      <node ref="J1" pin="19" pinfunction="A11_19" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="A3_5" pintype="passive"/>
+    </net>
+    <net code="14" name="/A12" class="Default">
+      <node ref="J1" pin="23" pinfunction="A12_23" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="A4_6" pintype="passive"/>
+    </net>
+    <net code="15" name="/A13" class="Default">
+      <node ref="J1" pin="26" pinfunction="A13_26" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="A_1" pintype="passive"/>
+    </net>
+    <net code="16" name="/A14" class="Default">
+      <node ref="J1" pin="25" pinfunction="A14_25" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="B_2" pintype="passive"/>
+    </net>
+    <net code="17" name="/A15" class="Default">
+      <node ref="J1" pin="18" pinfunction="A15_18" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="C_3" pintype="passive"/>
+    </net>
+    <net code="18" name="/CLOCK" class="Default">
+      <node ref="J1" pin="42" pinfunction="CLOCK_42" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="A6_8" pintype="passive"/>
+    </net>
+    <net code="19" name="/D0" class="Default">
+      <node ref="J1" pin="34" pinfunction="D0_34" pintype="passive"/>
+      <node ref="U3" pin="11" pinfunction="B7_11" pintype="passive"/>
+    </net>
+    <net code="20" name="/D1" class="Default">
+      <node ref="J1" pin="33" pinfunction="D1_33" pintype="passive"/>
+      <node ref="U3" pin="12" pinfunction="B6_12" pintype="passive"/>
+    </net>
+    <net code="21" name="/D2" class="Default">
+      <node ref="J1" pin="36" pinfunction="D2_36" pintype="passive"/>
+      <node ref="U3" pin="13" pinfunction="B5_13" pintype="passive"/>
+    </net>
+    <net code="22" name="/D3" class="Default">
+      <node ref="J1" pin="35" pinfunction="D3_35" pintype="passive"/>
+      <node ref="U3" pin="14" pinfunction="B4_14" pintype="passive"/>
+    </net>
+    <net code="23" name="/D4" class="Default">
+      <node ref="J1" pin="38" pinfunction="D4_38" pintype="passive"/>
+      <node ref="U3" pin="15" pinfunction="B3_15" pintype="passive"/>
+    </net>
+    <net code="24" name="/D5" class="Default">
+      <node ref="J1" pin="37" pinfunction="D5_37" pintype="passive"/>
+      <node ref="U3" pin="16" pinfunction="B2_16" pintype="passive"/>
+    </net>
+    <net code="25" name="/D6" class="Default">
+      <node ref="J1" pin="40" pinfunction="D6_40" pintype="passive"/>
+      <node ref="U3" pin="17" pinfunction="B1_17" pintype="passive"/>
+    </net>
+    <net code="26" name="/D7" class="Default">
+      <node ref="J1" pin="39" pinfunction="D7_39" pintype="passive"/>
+      <node ref="U3" pin="18" pinfunction="B0_18" pintype="passive"/>
+    </net>
+    <net code="27" name="/GND" class="Default">
+      <node ref="A1" pin="13" pinfunction="GND_13" pintype="passive"/>
+      <node ref="A1" pin="18" pinfunction="GND_18" pintype="passive"/>
+      <node ref="A1" pin="23" pinfunction="GND_23" pintype="passive"/>
+      <node ref="A1" pin="28" pinfunction="GND_28" pintype="passive"/>
+      <node ref="A1" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="A1" pin="33" pinfunction="AGND_33" pintype="passive"/>
+      <node ref="A1" pin="38" pinfunction="GND_38" pintype="passive"/>
+      <node ref="A1" pin="8" pinfunction="GND_8" pintype="passive"/>
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J1" pin="41" pinfunction="GND_41" pintype="passive"/>
+      <node ref="J1" pin="43" pinfunction="GND_43" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="GND_10" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="~OE_19" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="GND_10" pintype="passive"/>
+      <node ref="U2" pin="19" pinfunction="~OE_19" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="A7_9" pintype="passive"/>
+      <node ref="U3" pin="10" pinfunction="GND_10" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="GND_8" pintype="passive"/>
+    </net>
+    <net code="28" name="/INT_N" class="Default">
+      <node ref="J1" pin="8" pinfunction="~INT_8" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="A5_7" pintype="passive"/>
+    </net>
+    <net code="29" name="/LED_GREEN" class="Default">
+      <node ref="A1" pin="31" pinfunction="GP26_ADC0_31" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="30" name="/LED_G_A" class="Default">
+      <node ref="D2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="31" name="/LED_RED" class="Default">
+      <node ref="A1" pin="34" pinfunction="GP28_ADC2_34" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="32" name="/LED_R_A" class="Default">
+      <node ref="D3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="33" name="/MON_CLOCK" class="Default">
+      <node ref="A1" pin="32" pinfunction="GP27_ADC1_32" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="B6_12" pintype="passive"/>
+    </net>
+    <net code="34" name="/MON_INT_N" class="Default">
+      <node ref="A1" pin="29" pinfunction="GP22_29" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="B5_13" pintype="passive"/>
+    </net>
+    <net code="35" name="/P_A0" class="Default">
+      <node ref="A1" pin="1" pinfunction="GP0_1" pintype="passive"/>
+      <node ref="U1" pin="18" pinfunction="B0_18" pintype="passive"/>
+    </net>
+    <net code="36" name="/P_A1" class="Default">
+      <node ref="A1" pin="2" pinfunction="GP1_2" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="B1_17" pintype="passive"/>
+    </net>
+    <net code="37" name="/P_A2" class="Default">
+      <node ref="A1" pin="4" pinfunction="GP2_4" pintype="passive"/>
+      <node ref="U1" pin="16" pinfunction="B2_16" pintype="passive"/>
+    </net>
+    <net code="38" name="/P_A3" class="Default">
+      <node ref="A1" pin="5" pinfunction="GP3_5" pintype="passive"/>
+      <node ref="U1" pin="15" pinfunction="B3_15" pintype="passive"/>
+    </net>
+    <net code="39" name="/P_A4" class="Default">
+      <node ref="A1" pin="6" pinfunction="GP4_6" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="B4_14" pintype="passive"/>
+    </net>
+    <net code="40" name="/P_A5" class="Default">
+      <node ref="A1" pin="7" pinfunction="GP5_7" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="B5_13" pintype="passive"/>
+    </net>
+    <net code="41" name="/P_A6" class="Default">
+      <node ref="A1" pin="9" pinfunction="GP6_9" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="B6_12" pintype="passive"/>
+    </net>
+    <net code="42" name="/P_A7" class="Default">
+      <node ref="A1" pin="10" pinfunction="GP7_10" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="B7_11" pintype="passive"/>
+    </net>
+    <net code="43" name="/P_A8" class="Default">
+      <node ref="A1" pin="11" pinfunction="GP8_11" pintype="passive"/>
+      <node ref="U2" pin="18" pinfunction="B0_18" pintype="passive"/>
+    </net>
+    <net code="44" name="/P_A9" class="Default">
+      <node ref="A1" pin="12" pinfunction="GP9_12" pintype="passive"/>
+      <node ref="U2" pin="17" pinfunction="B1_17" pintype="passive"/>
+    </net>
+    <net code="45" name="/P_A10" class="Default">
+      <node ref="A1" pin="14" pinfunction="GP10_14" pintype="passive"/>
+      <node ref="U2" pin="16" pinfunction="B2_16" pintype="passive"/>
+    </net>
+    <net code="46" name="/P_A11" class="Default">
+      <node ref="A1" pin="15" pinfunction="GP11_15" pintype="passive"/>
+      <node ref="U2" pin="15" pinfunction="B3_15" pintype="passive"/>
+    </net>
+    <net code="47" name="/P_A12" class="Default">
+      <node ref="A1" pin="16" pinfunction="GP12_16" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="B4_14" pintype="passive"/>
+    </net>
+    <net code="48" name="/P_D0" class="Default">
+      <node ref="A1" pin="17" pinfunction="GP13_17" pintype="passive"/>
+      <node ref="U3" pin="9" pinfunction="A7_9" pintype="passive"/>
+    </net>
+    <net code="49" name="/P_D1" class="Default">
+      <node ref="A1" pin="19" pinfunction="GP14_19" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="A6_8" pintype="passive"/>
+    </net>
+    <net code="50" name="/P_D2" class="Default">
+      <node ref="A1" pin="20" pinfunction="GP15_20" pintype="passive"/>
+      <node ref="U3" pin="7" pinfunction="A5_7" pintype="passive"/>
+    </net>
+    <net code="51" name="/P_D3" class="Default">
+      <node ref="A1" pin="21" pinfunction="GP16_21" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="A4_6" pintype="passive"/>
+    </net>
+    <net code="52" name="/P_D4" class="Default">
+      <node ref="A1" pin="22" pinfunction="GP17_22" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="A3_5" pintype="passive"/>
+    </net>
+    <net code="53" name="/P_D5" class="Default">
+      <node ref="A1" pin="24" pinfunction="GP18_24" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="A2_4" pintype="passive"/>
+    </net>
+    <net code="54" name="/P_D6" class="Default">
+      <node ref="A1" pin="25" pinfunction="GP19_25" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="A1_3" pintype="passive"/>
+    </net>
+    <net code="55" name="/P_D7" class="Default">
+      <node ref="A1" pin="26" pinfunction="GP20_26" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="A0_2" pintype="passive"/>
+    </net>
+    <net code="56" name="/RD_N" class="Default">
+      <node ref="J1" pin="14" pinfunction="~RD_14" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="~G2B_5" pintype="passive"/>
+    </net>
+    <net code="57" name="/ROMSEL_N" class="Default">
+      <node ref="A1" pin="27" pinfunction="GP21_27" pintype="passive"/>
+      <node ref="U3" pin="19" pinfunction="~OE_19" pintype="passive"/>
+      <node ref="U4" pin="13" pinfunction="~Y2_13" pintype="passive"/>
+    </net>
+    <net code="58" name="/SLOT_5V" class="Default">
+      <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J1" pin="45" pinfunction="+5V_45" pintype="passive"/>
+      <node ref="J1" pin="47" pinfunction="+5V_47" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="G1_6" pintype="passive"/>
+    </net>
+    <net code="59" name="/SLTSL_N" class="Default">
+      <node ref="J1" pin="4" pinfunction="~SLTSL_4" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="~G2A_4" pintype="passive"/>
+    </net>
+    <net code="60" name="/SW" class="Default">
+      <node ref="J1" pin="44" pinfunction="SW1_44" pintype="passive"/>
+      <node ref="J1" pin="46" pinfunction="SW2_46" pintype="passive"/>
+    </net>
+    <net code="61" name="/VSYS" class="Default">
+      <node ref="A1" pin="39" pinfunction="VSYS_39" pintype="passive"/>
+      <node ref="C5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+    </net>
+    <net code="62" name="unconnected-(A1-3V3_EN-Pad37)" class="Default">
+      <node ref="A1" pin="37" pinfunction="3V3_EN_37" pintype="passive+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(A1-ADC_VREF-Pad35)" class="Default">
+      <node ref="A1" pin="35" pinfunction="ADC_VREF_35" pintype="passive+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(A1-RUN-Pad30)" class="Default">
+      <node ref="A1" pin="30" pinfunction="RUN_30" pintype="passive+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(A1-VBUS-Pad40)" class="Default">
+      <node ref="A1" pin="40" pinfunction="VBUS_40" pintype="passive+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(J1-+12V-Pad48)" class="Default">
+      <node ref="J1" pin="48" pinfunction="+12V_48" pintype="passive+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(J1--12V-Pad50)" class="Default">
+      <node ref="J1" pin="50" pinfunction="-12V_50" pintype="passive+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(J1-RSV1-Pad5)" class="Default">
+      <node ref="J1" pin="5" pinfunction="RSV1_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(J1-RSV2-Pad16)" class="Default">
+      <node ref="J1" pin="16" pinfunction="RSV2_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(J1-SOUNDIN-Pad49)" class="Default">
+      <node ref="J1" pin="49" pinfunction="SOUNDIN_49" pintype="passive+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(J1-~BUSDIR-Pad10)" class="Default">
+      <node ref="J1" pin="10" pinfunction="~BUSDIR_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(J1-~CS1-Pad1)" class="Default">
+      <node ref="J1" pin="1" pinfunction="~CS1_1" pintype="passive+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(J1-~CS2-Pad2)" class="Default">
+      <node ref="J1" pin="2" pinfunction="~CS2_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(J1-~CS12-Pad3)" class="Default">
+      <node ref="J1" pin="3" pinfunction="~CS12_3" pintype="passive+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(J1-~IORQ-Pad11)" class="Default">
+      <node ref="J1" pin="11" pinfunction="~IORQ_11" pintype="passive+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(J1-~M1-Pad9)" class="Default">
+      <node ref="J1" pin="9" pinfunction="~M1_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(J1-~MREQ-Pad12)" class="Default">
+      <node ref="J1" pin="12" pinfunction="~MREQ_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(J1-~RESET-Pad15)" class="Default">
+      <node ref="J1" pin="15" pinfunction="~RESET_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(J1-~RFSH-Pad6)" class="Default">
+      <node ref="J1" pin="6" pinfunction="~RFSH_6" pintype="passive+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(J1-~WAIT-Pad7)" class="Default">
+      <node ref="J1" pin="7" pinfunction="~WAIT_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(J1-~WR-Pad13)" class="Default">
+      <node ref="J1" pin="13" pinfunction="~WR_13" pintype="passive+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U2-B7-Pad11)" class="Default">
+      <node ref="U2" pin="11" pinfunction="B7_11" pintype="passive+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U4-~Y0-Pad15)" class="Default">
+      <node ref="U4" pin="15" pinfunction="~Y0_15" pintype="passive+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U4-~Y1-Pad14)" class="Default">
+      <node ref="U4" pin="14" pinfunction="~Y1_14" pintype="passive+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U4-~Y3-Pad12)" class="Default">
+      <node ref="U4" pin="12" pinfunction="~Y3_12" pintype="passive+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U4-~Y4-Pad11)" class="Default">
+      <node ref="U4" pin="11" pinfunction="~Y4_11" pintype="passive+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U4-~Y5-Pad10)" class="Default">
+      <node ref="U4" pin="10" pinfunction="~Y5_10" pintype="passive+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U4-~Y6-Pad9)" class="Default">
+      <node ref="U4" pin="9" pinfunction="~Y6_9" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U4-~Y7-Pad7)" class="Default">
+      <node ref="U4" pin="7" pinfunction="~Y7_7" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

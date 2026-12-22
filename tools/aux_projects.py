@@ -16,6 +16,7 @@ import sys
 import uuid
 import xml.etree.ElementTree as ET
 
+import msx_cartridge
 import vdp_socket
 from sexpr import dump, node, nodes, parse
 
@@ -445,10 +446,10 @@ def effects(size=1.0, extra=""):
     return f'(effects (font (size {size} {size})) {extra})'
 
 
-def symbol_library(name):
+def symbol_library(name, own_symbols=None):
     definitions, locations = {}, {}
-    symbols = dict(SYMBOL_PINS)
-    if name.startswith("V9958-Tester"):
+    symbols = dict(own_symbols or SYMBOL_PINS)
+    if name.startswith("V9958-Tester") and not own_symbols:
         symbols.update({"VDP_Select": vdp_socket.SELECTOR, "LM393": vdp_socket.LM393, "74HC14": vdp_socket.HC14})
     for sym, pin_names in symbols.items():
         count = len(pin_names); left_count = count // 2
@@ -478,7 +479,7 @@ def symbol_library(name):
 def generate_schematic(spec):
     name=spec["name"]; directory=spec["directory"]; directory.mkdir(parents=True,exist_ok=True)
     (directory/"docs").mkdir(exist_ok=True); (directory/"fabrication").mkdir(exist_ok=True)
-    root_uuid=uid(name,"schematic/root"); definitions, locations=symbol_library(name)
+    root_uuid=uid(name,"schematic/root"); definitions, locations=symbol_library(name, spec.get("symbols"))
     body=[]; normal_index=0
     has_large=any(item["symbol"] in ("RaspberryPi_Pico","V9958") for item in spec["components"])
     selector_positions = {"SW2": (234.95,64.77), "U10": (309.88,64.77), "C29": (309.88,90.17),
@@ -489,7 +490,8 @@ def generate_schematic(spec):
                           "R51": (393.7,111.76), "R52": (447.04,111.76), "R53": (505.46,111.76)}
     for item in spec["components"]:
         ref=item["ref"]; sym=item["symbol"]
-        if sym == "RaspberryPi_Pico": x,y=63.5,69.85
+        if ref in spec.get("sheet_positions",{}): x,y=spec["sheet_positions"][ref]
+        elif sym == "RaspberryPi_Pico": x,y=63.5,69.85
         elif sym == "V9958": x,y=143.51,69.85
         elif has_large and ref in selector_positions: x,y=selector_positions[ref]
         else:
@@ -497,7 +499,7 @@ def generate_schematic(spec):
             y=(144.78 if has_large else 59.69)+(normal_index//12)*40.64
             normal_index+=1
         max_y=max((abs(float(v[1])) for v in locations[sym].values()),default=0)
-        in_bom="no" if ref.startswith(("H","TP")) else "yes"
+        in_bom="no" if ref.startswith(("H","TP")) or "MSX_Slot_Edge" in item["footprint"] else "yes"
         props="".join([
             f'(property "Reference" {q(ref)} (at {x:.4f} {y-max_y-5.08:.4f} 0) {effects(1.0)})',
             f'(property "Value" {q(item["value"])} (at {x:.4f} {y-max_y-2.54:.4f} 0) {effects(1.0)})',
@@ -513,20 +515,20 @@ def generate_schematic(spec):
             body.append(f'(wire (pts (xy {px:.4f} {py:.4f}) (xy {ex:.4f} {ey:.4f})) (stroke (width 0) (type default)) (uuid {uid(name,ref+"/wire/"+pin)}))')
             justify="right" if dx<0 else "left"
             body.append(f'(label {q(net)} (at {ex:.4f} {ey:.4f} 0) {effects(0.9,f"(justify {justify} bottom)")} (uuid {uid(name,ref+"/label/"+pin)}))')
-    notes=[spec["title"]+" - "+spec["rev"],"All carrier-board parts are through-hole.","Power off before inserting or removing socketed ICs.","Prototype/unvalidated: verify mechanical fit and electrical levels before relying on results."]
+    notes=[spec["title"]+" - "+spec["rev"]]+spec["notes"] if "notes" in spec else [spec["title"]+" - "+spec["rev"],"All carrier-board parts are through-hole.","Power off before inserting or removing socketed ICs.","Prototype/unvalidated: verify mechanical fit and electrical levels before relying on results."]
     for index,text_value in enumerate(notes):
         body.append(f'(text {q(text_value)} (at 20.32 {17.78+index*5.08} 0) {effects(1.5 if index==0 else 1.0,"(justify left)")} (uuid {uid(name,"note/"+str(index))}))')
     embedded=[]
     for key,symbol in definitions.items():
         current=copy.deepcopy(symbol); current[1]=f"{name}:{key}"; embedded.append(dump(current))
-    output=f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {root_uuid}) (paper "A2") (title_block (title {q(spec["title"])}) (date {q(spec.get("date","2026-11-20"))}) (rev {q(spec["rev"])}) (company {q(spec["company"])}) (comment 1 "UNBUILT PROTOTYPE") (comment 2 "Power off before changing DUT")) (lib_symbols {" ".join(embedded)}) {" ".join(body)} (sheet_instances (path "/" (page "1"))) (embedded_fonts no))\n'
+    output=f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {root_uuid}) (paper {q(spec.get("paper","A2"))}) (title_block (title {q(spec["title"])}) (date {q(spec.get("date","2026-11-20"))}) (rev {q(spec["rev"])}) (company {q(spec["company"])}) (comment 1 "UNBUILT PROTOTYPE") (comment 2 {q(spec.get("comment","Power off before changing DUT"))})) (lib_symbols {" ".join(embedded)}) {" ".join(body)} (sheet_instances (path "/" (page "1"))) (embedded_fonts no))\n'
     (directory/f'{name}.kicad_sch').write_text(output)
     standalone=[]
     for key,symbol in definitions.items():
         current=copy.deepcopy(symbol); current[1]=key; standalone.append(dump(current))
     (directory/f'{name}.kicad_sym').write_text('(kicad_symbol_lib (version 20250114) (generator "kicad_symbol_editor")\n'+"\n".join(standalone)+'\n)\n')
     (directory/"sym-lib-table").write_text(f'(sym_lib_table (version 7) (lib (name "{name}")(type "KiCad")(uri "${{KIPRJMOD}}/{name}.kicad_sym")(options "")(descr "Local symbols")))\n')
-    fp_extra='  (lib (name "V9958-Tester")(type "KiCad")(uri "${KIPRJMOD}/../V9958-Tester.pretty")(options "")(descr "V9958 tester footprints"))\n' if name.startswith("V9958-Tester-RevB") else '  (lib (name "V9958-Video-Daughterboard")(type "KiCad")(uri "${KIPRJMOD}/V9958-Video-Daughterboard.pretty")(options "")(descr "Daughterboard footprints"))\n'
+    fp_extra='  (lib (name "V9958-Tester")(type "KiCad")(uri "${KIPRJMOD}/../V9958-Tester.pretty")(options "")(descr "V9958 tester footprints"))\n' if name.startswith("V9958-Tester-") else '  (lib (name "V9958-Video-Daughterboard")(type "KiCad")(uri "${KIPRJMOD}/V9958-Video-Daughterboard.pretty")(options "")(descr "Daughterboard footprints"))\n'
     (directory/"fp-lib-table").write_text('(fp_lib_table\n  (version 7)\n'+fp_extra+')\n')
     project={"board":{"design_settings":{"rules":{"min_clearance":0.2,"min_track_width":0.25}}},"boards":[],"cvpcb":{},"erc":{},"libraries":{},"meta":{"filename":f"{name}.kicad_pro","version":1},"net_settings":{"classes":[],"meta":{"version":3}},"pcbnew":{},"schematic":{},"text_variables":{}}
     projectfile = directory / f"{name}.kicad_pro"
@@ -538,7 +540,7 @@ def generate_schematic(spec):
 def generate_bom(spec):
     groups={}
     for item in spec["components"]:
-        if item["ref"].startswith(("H","TP")): continue
+        if item["ref"].startswith(("H","TP")) or "MSX_Slot_Edge" in item["footprint"]: continue
         groups.setdefault((item["value"],item["footprint"]),[]).append(item["ref"])
     out=spec["directory"]/"docs"/"BOM.csv"
     with out.open("w",newline="") as handle:
@@ -589,17 +591,22 @@ def generate_board(spec):
         x,y,angle=spec["positions"][ref]; fp.SetPosition(V(x,y)); fp.SetOrientationDegrees(angle); fp.Value().SetVisible(False); fp.Reference().SetVisible(ref not in spec["hide_refs"]); fp.Reference().SetTextSize(V(0.8,0.8)); fp.Reference().SetTextThickness(M(0.13)); fp.Reference().SetKeepUpright(True)
         if ref in spec["ref_positions"]:
             fp.Reference().SetPosition(V(*spec["ref_positions"][ref])); fp.Reference().SetTextAngle(p.EDA_ANGLE(0,p.DEGREES_T))
+        if ref in spec.get("models",{}):
+            models=fp.Models()
+            for index in range(len(models)):
+                model=models[index]; model.m_Filename=model.m_Filename.replace(*spec["models"][ref]); models[index]=model
         for pad in fp.Pads():
             net=pad_net.get((ref,pad.GetNumber()))
             if net is not None: pad.SetNet(net)
         board.Add(fp)
     width,height=spec["size"]
-    for a,b in zip([(0,0),(width,0),(width,height),(0,height)],[(width,0),(width,height),(0,height),(0,0)]):
+    outline=spec.get("outline",[(0,0),(width,0),(width,height),(0,height)])
+    for a,b in zip(outline,outline[1:]+outline[:1]):
         edge=p.PCB_SHAPE(board); edge.SetShape(p.SHAPE_T_SEGMENT); edge.SetStart(V(*a)); edge.SetEnd(V(*b)); edge.SetLayer(p.Edge_Cuts); edge.SetWidth(M(0.05)); board.Add(edge)
     for text_value,x,y,size,angle in spec["silk"]:
         item=p.PCB_TEXT(board); item.SetText(text_value); item.SetPosition(V(x,y)); item.SetTextSize(V(size,size)); item.SetTextThickness(M(0.14)); item.SetLayer(p.F_SilkS); item.SetTextAngle(p.EDA_ANGLE(angle,p.DEGREES_T)); board.Add(item)
     add_led_anode_marks(board)
-    apply_value_silkscreen(board)
+    apply_value_silkscreen(board, spec.get("silk_blocked",()))
     check_polarity(board, directory/"docs"/f"{name}.xml")
     boardfile=directory/f"{name}.kicad_pcb"; save_board(boardfile, board)
     if not p.ExportSpecctraDSN(board,str(directory/"docs"/"unrouted.dsn")): raise RuntimeError("DSN export failed")
@@ -620,11 +627,11 @@ def finish_board(spec):
     for ref,number in spec["full_zone_pads"]:
         pad=pads[(ref,number)]
         pad.SetLocalZoneConnection(p.ZONE_CONNECTION_FULL)
-    gnd=board.FindNet("/GND"); width,height=spec["size"]
+    gnd=board.FindNet("/GND"); width,height=spec["size"]; bottom=spec.get("pour_bottom",height-0.5)
     for layer in (p.F_Cu,p.B_Cu):
         zone=p.ZONE(board); zone.SetZoneName("GND plane"); zone.SetLayer(layer); zone.SetNet(gnd); zone.SetLocalClearance(M(0.25)); zone.SetMinThickness(M(0.20)); zone.SetThermalReliefGap(M(0.25)); zone.SetThermalReliefSpokeWidth(M(0.35)); zone.SetPadConnection(p.ZONE_CONNECTION_THERMAL)
         poly=zone.Outline(); poly.NewOutline()
-        for x,y in ((0.5,0.5),(width-0.5,0.5),(width-0.5,height-0.5),(0.5,height-0.5)): poly.Append(M(x),M(y))
+        for x,y in ((0.5,0.5),(width-0.5,0.5),(width-0.5,bottom),(0.5,bottom)): poly.Append(M(x),M(y))
         board.Add(zone)
     p.ZONE_FILLER(board).Fill(board.Zones())
     save_board(directory/f"{name}.kicad_pcb", board)
@@ -655,15 +662,18 @@ def polish_board(spec):
         pad=pads[(ref,number)]
         pad.SetLocalZoneConnection(p.ZONE_CONNECTION_FULL)
     p.ZONE_FILLER(board).Fill(board.Zones())
-    apply_value_silkscreen(board)
+    apply_value_silkscreen(board, spec.get("silk_blocked",()))
     check_polarity(board, directory/"docs"/f"{name}.xml")
     save_board(directory/f"{name}.kicad_pcb", board)
     print(f"Polished {name} without changing routes")
 
 
+PROJECTS["cartridge"] = msx_cartridge.project(comp, PICO, LVC245)
+
+
 def main():
     if len(sys.argv)<3 or sys.argv[1] not in PROJECTS or sys.argv[2] not in ("schematic","board","finish","polish","bom"):
-        raise SystemExit("usage: aux_projects.py revb|revb2|daughter schematic|board|finish|polish|bom")
+        raise SystemExit("usage: aux_projects.py revb|revb2|daughter|cartridge schematic|board|finish|polish|bom")
     spec=PROJECTS[sys.argv[1]]; mode=sys.argv[2]
     {"schematic":generate_schematic,"board":generate_board,"finish":finish_board,"polish":polish_board,"bom":generate_bom}[mode](spec)
 

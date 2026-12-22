@@ -55,6 +55,12 @@ passes or fails without the daughterboard; connect it only when an Omega-style
 unbuilt prototypes and have their own BOM, schematic PDF, validation record,
 assembly drawing and Gerber archive.
 
+## MSX cartridge tester
+
+The [MSX cartridge](msx-cartridge/) tests the VDP already fitted in an MSX2 or later. A Pico serves a test ROM to the machine's own Z80 and reports on two LEDs and USB serial. It adds command-engine and sprite checks, but cannot measure RGB levels or separate a VDP fault from a motherboard fault. It is an unbuilt prototype, checked only in emulators.
+
+[![MSX cartridge tester, assembled at an angle](msx-cartridge/docs/V9958-Tester-MSX-Cartridge-3D.png)](msx-cartridge/docs/V9958-Tester-MSX-Cartridge-3D.png)
+
 ## What it tests
 
 - CPU bus operation through 3.3 V/5 V level translation.

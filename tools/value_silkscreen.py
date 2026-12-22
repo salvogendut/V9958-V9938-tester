@@ -71,11 +71,11 @@ def placements(fp, body, outline, obstacles):
     return sorted(candidates)
 
 
-def apply_value_silkscreen(board):
+def apply_value_silkscreen(board, blocked=()):
     outline = bounds(board.GetBoardEdgesBoundingBox())
     footprints = list(board.GetFootprints())
     bodies = {fp.GetReference(): bounds(fp.GetBoundingBox(False, False)) for fp in footprints}
-    obstacles = list(bodies.values())
+    obstacles = list(bodies.values()) + list(blocked)
     obstacles.extend(bounds(item.GetBoundingBox()) for item in board.GetDrawings()
                      if item.GetLayer() == p.F_SilkS)
     obstacles.extend(bounds(item.GetBoundingBox()) for fp in footprints
@@ -83,7 +83,7 @@ def apply_value_silkscreen(board):
     components = []
     for fp in footprints:
         ref = fp.GetReference()
-        if ref.startswith(('H', 'TP')):
+        if ref.startswith(('H', 'TP')) or 'MSX_Slot_Edge' in fp.GetFPIDAsString():
             if fp.Reference().IsVisible():
                 obstacles.append(bounds(fp.Reference().GetBoundingBox()))
         elif ref == "C29" and "SRAM" in board.GetTitleBlock().GetTitle():

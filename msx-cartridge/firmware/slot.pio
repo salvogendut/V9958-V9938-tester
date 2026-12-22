@@ -1,0 +1,34 @@
+; MSX slot side of the cartridge tester. GP0-12 = A0-A12, GP13-20 = D0-D7,
+; GP21 = /ROMSEL (low for reads of #4000-#5FFF, decoded by U4).
+
+; Serve one ROM byte per /ROMSEL cycle. Y holds the ROM image address >> 13,
+; so the pushed word is the RAM address of the byte. Two chained DMA channels
+; turn it into data without the CPU. U3 isolates the data pins between reads.
+.program rom_read
+    pull block              ; image address >> 13, once at start-up
+    mov y, osr
+    out null, 32            ; empty the OSR or this word is served as data
+.wrap_target
+    wait 0 gpio 21 [3]      ; address is valid before /RD, allow buffer skew
+    in y, 19
+    in pins, 13             ; autopush at 32 bits
+    out pins, 8             ; autopull stalls here until the DMA delivers
+    wait 1 gpio 21
+.wrap
+
+; Pass on the low address byte of reads in #5E00-#5EFF, the Z80-to-Pico mailbox.
+; A9-A12 plus A8 = %11110 selects that page.
+.program mailbox
+.wrap_target
+    wait 0 gpio 21 [3]
+    mov osr, pins
+    in osr, 8
+    out null, 8
+    out x, 5
+    set y, 30
+    jmp x!=y skip
+    push noblock
+skip:
+    mov isr, null
+    wait 1 gpio 21
+.wrap
