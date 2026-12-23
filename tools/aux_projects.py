@@ -17,6 +17,7 @@ import uuid
 import xml.etree.ElementTree as ET
 
 import msx_cartridge
+import tn20k_adapter
 import vdp_socket
 from sexpr import dump, node, nodes, parse
 
@@ -564,13 +565,13 @@ def generate_board(spec):
     name=spec["name"]; directory=spec["directory"]; M=p.FromMM
     def V(x,y): return p.VECTOR2I(M(round(x,5)),M(round(y,5)))
     tree=ET.parse(directory/"docs"/f"{name}.xml").getroot(); board=p.BOARD(); board.SetCopperLayerCount(2)
-    settings=board.GetDesignSettings(); settings.SetBoardThickness(M(1.6)); default=settings.m_NetSettings.GetDefaultNetclass(); default.SetClearance(M(0.30)); default.SetTrackWidth(M(0.25)); default.SetViaDiameter(M(0.70)); default.SetViaDrill(M(0.35))
+    settings=board.GetDesignSettings(); settings.SetBoardThickness(M(1.6)); default=settings.m_NetSettings.GetDefaultNetclass(); default.SetClearance(M(spec.get("route_clearance",0.30))); default.SetTrackWidth(M(0.25)); default.SetViaDiameter(M(0.70)); default.SetViaDrill(M(0.35))
     title=board.GetTitleBlock(); title.SetTitle(spec["title"]); title.SetRevision(spec["rev"]); title.SetDate(spec.get("date","2026-11-20")); title.SetCompany(spec["company"])
     nets={}; pad_net={}
     for item in tree.findall("./nets/net"):
         net=p.NETINFO_ITEM(board,item.attrib["name"]); board.Add(net); nets[item.attrib["name"]]=net
         for n in item.findall("node"): pad_net[(n.attrib["ref"],n.attrib["pin"])]=net
-    power=p.NETCLASS("Power"); power.SetClearance(M(0.30)); power.SetTrackWidth(M(0.60)); power.SetViaDiameter(M(0.80)); power.SetViaDrill(M(0.40)); settings.m_NetSettings.SetNetclass("Power",power)
+    power=p.NETCLASS("Power"); power.SetClearance(M(spec.get("route_clearance",0.30))); power.SetTrackWidth(M(spec.get("power_width",0.60))); power.SetViaDiameter(M(0.80)); power.SetViaDrill(M(0.40)); settings.m_NetSettings.SetNetclass("Power",power)
     for netname in spec["power_nets"]:
         if netname in nets: nets[netname].SetNetClass(power); settings.m_NetSettings.SetNetclassPatternAssignment(netname,"Power")
     if spec.get("ground_plane_only"):
@@ -679,11 +680,12 @@ def polish_board(spec):
 
 
 PROJECTS["cartridge"] = msx_cartridge.project(comp, PICO, LVC245)
+PROJECTS["adapter"] = tn20k_adapter.project(comp, PICO, PROJECTS["cartridge"])
 
 
 def main():
     if len(sys.argv)<3 or sys.argv[1] not in PROJECTS or sys.argv[2] not in ("schematic","board","finish","polish","bom"):
-        raise SystemExit("usage: aux_projects.py revb|revb2|daughter|cartridge schematic|board|finish|polish|bom")
+        raise SystemExit("usage: aux_projects.py revb|revb2|daughter|cartridge|adapter schematic|board|finish|polish|bom")
     spec=PROJECTS[sys.argv[1]]; mode=sys.argv[2]
     {"schematic":generate_schematic,"board":generate_board,"finish":finish_board,"polish":polish_board,"bom":generate_bom}[mode](spec)
 

@@ -74,7 +74,9 @@ def placements(fp, body, outline, obstacles):
 def apply_value_silkscreen(board, blocked=()):
     outline = bounds(board.GetBoardEdgesBoundingBox())
     footprints = list(board.GetFootprints())
-    bodies = {fp.GetReference(): bounds(fp.GetBoundingBox(False, False)) for fp in footprints}
+    # The host header is only two pin rows; its project blocks those, not the area between.
+    bodies = {fp.GetReference(): bounds(fp.GetBoundingBox(False, False)) for fp in footprints
+              if 'Host_Header' not in fp.GetFPIDAsString()}
     obstacles = list(bodies.values()) + list(blocked)
     obstacles.extend(bounds(item.GetBoundingBox()) for item in board.GetDrawings()
                      if item.GetLayer() == p.F_SilkS)
@@ -83,7 +85,8 @@ def apply_value_silkscreen(board, blocked=()):
     components = []
     for fp in footprints:
         ref = fp.GetReference()
-        if ref.startswith(('H', 'TP')) or 'MSX_Slot_Edge' in fp.GetFPIDAsString():
+        if ref.startswith(('H', 'TP')) or any(
+                name in fp.GetFPIDAsString() for name in ('MSX_Slot_Edge', 'Host_Header')):
             if fp.Reference().IsVisible():
                 obstacles.append(bounds(fp.Reference().GetBoundingBox()))
         elif ref == "C29" and "SRAM" in board.GetTitleBlock().GetTitle():

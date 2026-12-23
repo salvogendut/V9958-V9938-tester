@@ -10,6 +10,8 @@ A Raspberry Pi Pico cartridge that tests the V9938 or V9958 **already fitted in 
 
 The outline follows existing MSX cartridges. The Pico sits in a tab that stays above a standard shell, with its USB connector facing left. Print the [1:1 fit template](docs/V9958-Tester-MSX-Cartridge-C0.2-fit-template-1to1.pdf) at 100% and compare it with a real cartridge before ordering. Do not build C0.1: its body was too wide on the right for some slots.
 
+To reuse a spare MSXhdmi_tn20k cartridge PCB instead, see the [Pico adapter](../msx-tn20k-adapter/).
+
 ## What it tests
 
 | Stage | Check |

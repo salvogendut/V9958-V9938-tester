@@ -1,0 +1,314 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-23T14:37:33",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "V9958-Tester-TN20K-Adapter.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 53.0
+                    },
+                    "uuid": "70900356-6d12-4ad2-8925-3bab71673ef8"
+                },
+                {
+                    "description": "Segment of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": -0.147,
+                        "y": 21.36
+                    },
+                    "uuid": "89926581-b020-4750-be0c-7b5dc423a0a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 53.0
+                    },
+                    "uuid": "70900356-6d12-4ad2-8925-3bab71673ef8"
+                },
+                {
+                    "description": "Segment of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 0.70352,
+                        "y": 3.58
+                    },
+                    "uuid": "88257825-dd4a-4d3f-8c99-2e50b9e42e81"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 53.0
+                    },
+                    "uuid": "70900356-6d12-4ad2-8925-3bab71673ef8"
+                },
+                {
+                    "description": "Segment of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 0.70352,
+                        "y": 18.6
+                    },
+                    "uuid": "ec9128a9-7a0e-4ca7-912c-0a266b72961e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 53.0
+                    },
+                    "uuid": "70900356-6d12-4ad2-8925-3bab71673ef8"
+                },
+                {
+                    "description": "Segment of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 50.947,
+                        "y": 0.82
+                    },
+                    "uuid": "ac81e376-8b9d-455a-83ff-dbd4feb0643a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 50.8,
+                        "y": 0.0
+                    },
+                    "uuid": "eb21b989-cbf8-4612-84c4-9b18162970af"
+                },
+                {
+                    "description": "Segment of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 51.01,
+                        "y": 3.58
+                    },
+                    "uuid": "8faa1200-daff-4e2e-a389-e6181b20f928"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 50.8,
+                        "y": 0.0
+                    },
+                    "uuid": "eb21b989-cbf8-4612-84c4-9b18162970af"
+                },
+                {
+                    "description": "Segment of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 51.01,
+                        "y": 18.6
+                    },
+                    "uuid": "7e79b12b-d17e-445a-ae3b-3629607487cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 50.8,
+                        "y": 0.0
+                    },
+                    "uuid": "eb21b989-cbf8-4612-84c4-9b18162970af"
+                },
+                {
+                    "description": "Segment of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 51.49,
+                        "y": 7.19
+                    },
+                    "uuid": "24739ce2-932c-4241-8007-cde3c5886597"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 50.8,
+                        "y": 0.0
+                    },
+                    "uuid": "eb21b989-cbf8-4612-84c4-9b18162970af"
+                },
+                {
+                    "description": "Segment of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 51.49,
+                        "y": 14.99
+                    },
+                    "uuid": "e5d2e67c-9fc1-42a0-9842-dfe3342a54ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 53.0
+                    },
+                    "uuid": "70900356-6d12-4ad2-8925-3bab71673ef8"
+                },
+                {
+                    "description": "Arc of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 0.399901,
+                        "y": 1.089901
+                    },
+                    "uuid": "329a7779-e980-4a00-9c4c-2f80c62c2ab6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 0.0,
+                        "y": 53.0
+                    },
+                    "uuid": "70900356-6d12-4ad2-8925-3bab71673ef8"
+                },
+                {
+                    "description": "Arc of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 0.4,
+                        "y": 21.09
+                    },
+                    "uuid": "eb347506-fa0b-4685-a011-dd11b9c52c67"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 50.8,
+                        "y": 0.0
+                    },
+                    "uuid": "eb21b989-cbf8-4612-84c4-9b18162970af"
+                },
+                {
+                    "description": "Arc of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 50.4,
+                        "y": 1.09
+                    },
+                    "uuid": "269d39d1-f914-4056-9155-05d375e083a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 50.8,
+                        "y": 0.0
+                    },
+                    "uuid": "eb21b989-cbf8-4612-84c4-9b18162970af"
+                },
+                {
+                    "description": "Arc of A1 on F.Silkscreen",
+                    "pos": {
+                        "x": 50.4,
+                        "y": 21.09
+                    },
+                    "uuid": "01fb07e5-99ea-46e9-9451-e4679daa0f45"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

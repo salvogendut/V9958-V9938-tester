@@ -61,6 +61,10 @@ The [MSX cartridge](msx-cartridge/) tests the VDP already fitted in an MSX2 or l
 
 [![MSX cartridge tester, assembled at an angle](msx-cartridge/docs/V9958-Tester-MSX-Cartridge-3D.png)](msx-cartridge/docs/V9958-Tester-MSX-Cartridge-3D.png)
 
+If you have a spare MSXhdmi_tn20k cartridge PCB, the [Pico adapter](msx-tn20k-adapter/) turns it into the same tester with two rewired chip legs. It is also an unbuilt prototype.
+
+[![Pico adapter mounted on an MSXhdmi_tn20k PCB](msx-tn20k-adapter/docs/V9958-Tester-TN20K-Adapter-mounted-3D.png)](msx-tn20k-adapter/docs/V9958-Tester-TN20K-Adapter-mounted-3D.png)
+
 ## What it tests
 
 - CPU bus operation through 3.3 V/5 V level translation.
